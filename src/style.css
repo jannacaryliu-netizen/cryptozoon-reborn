@@ -32,3 +32,37 @@
 .monster-energy-line span{font-size:8px;letter-spacing:1px;color:#9cb0aa}.monster-energy-line>b{font:800 13px 'Barlow Condensed';color:#c8e99b}.monster-energy-line>i{grid-column:1/-1;height:4px;background:#394746;border-radius:5px;overflow:hidden}.monster-energy-line>i>u{display:block;height:100%;background:#a9d96b;border-radius:5px;text-decoration:none;transition:width .2s}
 .daily-energy-notice{margin:0 0 14px}.rarity-reward-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.rarity-reward-grid span{display:flex;justify-content:space-between;gap:5px;padding:9px;background:#142027;border:1px solid #35434a;border-radius:6px;font-size:8px;color:#aebdc0}.rarity-reward-grid b{color:#d2e9a1;font-size:9px;white-space:nowrap}
 @media(max-width:560px){.rarity-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-energy-chip{width:100%;text-align:center}}
+
+
+/* v0.10.0 — animated hero roster, evolution aura and animated enemy combat */
+.monster-emoji{display:grid;place-items:center;font-size:76px;line-height:1;transform-origin:50% 80%;animation:creature-idle 2.4s ease-in-out infinite;will-change:transform,filter}
+.roster-art .monster-emoji{font-size:82px}
+.fighter-art .monster-emoji{font-size:68px;margin:0 auto}
+.monster-z-002{filter:drop-shadow(0 0 12px #61d8ff88)}
+.monster-z-003{filter:drop-shadow(0 0 12px #a8dc7188)}
+.monster-z-004{filter:drop-shadow(0 0 12px #9bdfff99)}
+.monster-z-005{filter:drop-shadow(0 0 14px #b28bff99)}
+.monster-z-006{filter:drop-shadow(0 0 15px #ff9e4388)}
+.evolved-stage-1{animation:creature-evolved 1.7s ease-in-out infinite!important;filter:drop-shadow(0 0 13px #ffca6b)!important}
+.evolved-stage-2{animation:creature-mythic 1.35s ease-in-out infinite!important;filter:drop-shadow(0 0 20px #ffe28a)!important}
+.enemy-sprite{animation:enemy-idle 2s ease-in-out infinite;transform-origin:50% 80%}
+.enemy-meadow{filter:drop-shadow(0 0 12px #9acb70)}
+.enemy-cinder{filter:drop-shadow(0 0 13px #ff7547)}
+.enemy-frost{filter:drop-shadow(0 0 13px #79dfff)}
+.enemy-storm{filter:drop-shadow(0 0 13px #d6c2ff)}
+.enemy-abyss{filter:drop-shadow(0 0 16px #a47aff)}
+.motion-hero-attack .hero-fighter .monster-sprite{animation:hero-lunge .24s ease-in-out!important}
+.motion-enemy-attack .enemy-fighter .monster-sprite{animation:enemy-strike .16s ease-in-out!important}
+.motion-hero-hit .hero-fighter .monster-sprite{animation:hero-hit .48s ease-in-out!important}
+.motion-enemy-defeated .enemy-fighter .monster-sprite{animation:enemy-defeat .9s ease-in forwards!important}
+.evolving-now .monster-sprite{animation:evolution-rise 1.5s ease-in-out!important}
+@keyframes creature-idle{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-7px) rotate(2deg) scale(1.045)}}
+@keyframes creature-evolved{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 10px #ffb34f)}50%{transform:translateY(-9px) scale(1.09);filter:drop-shadow(0 0 21px #ffdf80)}}
+@keyframes creature-mythic{0%,100%{transform:translateY(0) rotate(-2deg) scale(1);filter:drop-shadow(0 0 14px #ffdc70)}50%{transform:translateY(-11px) rotate(2deg) scale(1.12);filter:drop-shadow(0 0 26px #fff0a3)}}
+@keyframes enemy-idle{0%,100%{transform:translateY(0) scale(1) rotate(1deg)}50%{transform:translateY(-5px) scale(1.035) rotate(-2deg)}}
+@keyframes hero-lunge{0%{transform:translateX(0) scale(1)}45%{transform:translateX(34px) scale(1.18)}100%{transform:translateX(0) scale(1)}}
+@keyframes enemy-strike{0%{transform:translateX(0) scale(1)}45%{transform:translateX(-30px) scale(1.15)}100%{transform:translateX(0) scale(1)}}
+@keyframes hero-hit{0%,100%{transform:translateX(0);filter:brightness(1)}25%{transform:translateX(-8px);filter:brightness(2.2) sepia(1)}50%{transform:translateX(7px);filter:brightness(.8)}75%{transform:translateX(-4px);filter:brightness(1.6)}}
+@keyframes enemy-defeat{0%{transform:scale(1) rotate(0);opacity:1}55%{transform:scale(1.18) rotate(12deg);filter:brightness(2)}100%{transform:scale(.35) rotate(-25deg);opacity:0}}
+
+.prelaunch-banner{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:13px 20px;background:linear-gradient(90deg,#172b42,#203d59);border-bottom:1px solid rgba(113,190,255,.28);text-align:center}.prelaunch-banner b{color:#8ed5ff;font-size:12px;letter-spacing:1.3px}.prelaunch-banner span{color:#d5e4f2;font-size:10px;letter-spacing:.65px}.topbar .network{color:#9bd9ff}.battle-footer button:disabled,.summon-actions button:disabled,.evolution-box button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.25)}

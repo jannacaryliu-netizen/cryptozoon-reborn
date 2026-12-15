@@ -1,3 +1,22 @@
+# CryptoZoon Reborn — Public Pre-Launch Preview
+
+This build is a public, view-only preview. Phantom connection reads the public wallet address only; it is not a secure login or authentication session. Battles, progression changes, evolution, summoning, token rewards, deposits, withdrawals, token transfers and NFT minting are disabled. No ZOON token or mainnet contract is configured.
+
+The site must not be described as Mainnet or as a live token game until the official token mint, on-chain programs, backend authentication, transaction flows, security review and release process are complete.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
 # CryptoZoon Reborn — prototype 0.1.0
 
 An unofficial, classic monster-battler-inspired browser game foundation.
@@ -78,3 +97,27 @@ Docs: https://solana.com/developers/docs/frontend and https://solana.com/develop
 - Summon prices: x1 25,000; x5 125,000; x10 250,000; x20 500,000 DEMO ZOON.
 - Summon payments are deducted from the demo balance and counted in a simulated treasury ledger.
 - No real ZOON token transfer, blockchain payment, or NFT mint is performed. A real mint address and treasury integration are required later.
+
+
+## Version 0.10.0 — animated monster roster and combat
+- Added looping idle motion and elemental glow treatments to all six hero monsters.
+- Kept the supplied animated Flameling GIF and added evolution-stage visual effects for every hero.
+- Added animated enemy idle motion for all five adventure maps.
+- Added hero lunge, enemy strike, hero hit reaction and enemy defeat combat animations.
+- Added evolution-stage styling to roster and battle artwork.
+- These are front-end presentation effects; monster progression and battle rewards are still local prototype state.
+
+## Mainnet deployment status — NOT READY
+This source package is still a browser prototype. The visible Phantom connection only reads a public key and credits a locally stored DEMO ZOON balance. It does not create or verify a trainer account on-chain, transfer tokens, mint NFTs, or settle battles.
+
+Do not change the UI network label to mainnet or accept real funds until all of the following are implemented and independently tested:
+1. Confirm token name, ticker, decimals, fixed supply, mint authority and freeze authority policy; create and verify the SPL token mint.
+2. Specify the Solana program architecture and audited instruction rules for trainer accounts, monster ownership, battle outcomes, rewards and anti-cheat validation.
+3. Build and test the Anchor program on local validator and Devnet, including failure cases and account constraints.
+4. Add Wallet Standard-compatible wallet connection and transaction signing; never request or store seed phrases or private keys.
+5. Replace local DEMO ZOON and browser-only progression with authoritative on-chain state or a documented, verifiable backend model.
+6. Define NFT metadata, storage permanence, collection verification and marketplace escrow before enabling those features.
+7. Add environment-separated program IDs, RPC configuration and deployment scripts; keep deployer keys outside the repository in a secure signer.
+8. Run security review, economic/tokenomics review, Devnet acceptance tests, monitoring and recovery procedures before a separately approved Mainnet deployment.
+
+No private keys, RPC secrets, program IDs, mint addresses, treasury addresses, tokenomics decisions or audited smart contracts were included in the uploaded archive. Mainnet deployment cannot safely be completed from this front-end ZIP alone.
